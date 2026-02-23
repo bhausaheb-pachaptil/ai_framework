@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Framework Chatbot</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #343541;
+    color: white;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 15px;
+    text-align: center;
+    background: #202123;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 70%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    line-height: 1.4;
+}
+
+.user {
+    background: #10a37f;
+    margin-left: auto;
+}
+
+.bot {
+    background: #444654;
+}
+
+.input-area {
+    display: flex;
+    padding: 15px;
+    background: #40414f;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+}
+
+button {
+    margin-left: 10px;
+    padding: 12px 20px;
+    border: none;
+    background: #10a37f;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d8f6f;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        AI Framework Chatbot
+    </div>
+
+    <div class="chat-box" id="chatBox">
+
+        {% if user_message %}
+        <div class="message user">
+            {{ user_message }}
+        </div>
+        {% endif %}
+
+        {% if response %}
+        <div class="message bot">
+            {{ response }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <form method="POST">
+        <div class="input-area">
+            <input type="text" name="message" placeholder="Send a message..." required>
+            <button type="submit">Send</button>
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
